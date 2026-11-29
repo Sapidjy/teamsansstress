@@ -7,7 +7,7 @@ export async function requireAdmin() {
   if (!session) redirect("/login");
 
   const user = await db.user.findUnique({ where: { id: session.userId } });
-  if (!user || user.status !== "ACTIVE") redirect("/login");
+  if (!user || user.status !== "ACTIVE") redirect("/");
   if (user.role !== "ADMIN") redirect("/group");
 
   return user;

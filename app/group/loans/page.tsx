@@ -83,7 +83,7 @@ async function LoanContent() {
   }
 
   if (user.status !== "ACTIVE") {
-    redirect("/dashboard");
+    redirect("/group");
   }
 
   const shares = Number(user.account?.shares ?? 0);
@@ -110,7 +110,7 @@ async function LoanContent() {
           size="sm"
           className="-ml-2 gap-2 text-muted-foreground"
         >
-          <Link href="/dashboard">
+          <Link href="/group">
             <ArrowLeft className="size-4" />
             Retounen
           </Link>

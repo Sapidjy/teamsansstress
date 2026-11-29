@@ -191,6 +191,10 @@ export default async function DashboardPage() {
         </div>
       </header>
 
+      <Button asChild variant="link" size="sm" className="text-muted-foreground">
+        <Link href="/">← Retounen sou paj akèy la</Link>
+      </Button>
+
       {/* Balans prensipal */}
       <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-neutral-950 via-neutral-900 to-red-800 text-white shadow-lg">
         <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/10" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Eye, EyeOff, Landmark, Loader2, Lock, Phone, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Landmark, Loader2, Lock, Phone, TriangleAlert } from "lucide-react";
 
 import { login } from "./actions";
 
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Image from "next/image";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, undefined);
@@ -20,12 +21,23 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col bg-muted/40">
       {/* Anlè nwa ak aksan wouj */}
       <div className="relative overflow-hidden bg-neutral-950 px-6 pb-24 pt-14 text-white">
+        <Button
+          asChild
+          variant="ghost"
+          size="sm"
+          className="absolute left-3 top-3 z-10 gap-1.5 text-white/80 hover:bg-white/10 hover:text-white"
+        >
+          <Link href="/">
+            <ArrowLeft className="h-4 w-4" />
+            Paj akèy
+          </Link>
+        </Button>
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/30 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-white/5" />
         <div className="relative mx-auto flex max-w-sm flex-col items-center gap-3 text-center">
           <div className="flex h-37 w-37 items-center justify-center rounded-full bg-white shadow-xl shadow-primary/50 ring-1 ring-white/10">
             {/* <Landmark className="h-7 w-7 text-primary-foreground" /> */}
-            <Image src={"/logo_tss.png"} alt="Logo TSS" width={170} height={170} className="absolute" loading="eager" />
+            <Image src={"/logo_tssss.png"} alt="Logo TSS" width={170} height={170} className="absolute" loading="eager" priority />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Byenvini nan Team Sans Stress Micro-Crédit</h1>
           <p className="text-sm text-white/70">
@@ -36,7 +48,7 @@ export default function LoginPage() {
       </div>
 
       {/* Kat fòm nan */}
-      <div className="-mt-14 flex flex-1 justify-center px-4 pb-10">
+      <div className="-mt-14 flex flex-1 flex-col items-center px-4 pb-10">
         <Card className="h-fit w-full max-w-sm shadow-xl">
           <CardHeader className="space-y-1 text-center">
             <CardTitle className="text-xl">Konekte</CardTitle>
@@ -118,6 +130,9 @@ export default function LoginPage() {
             </form>
           </CardContent>
         </Card>
+        <Button asChild variant="link" size="sm" className="text-muted-foreground">
+          <Link href="/">← Retounen sou paj akèy la</Link>
+        </Button>
       </div>
     </main>
   );
